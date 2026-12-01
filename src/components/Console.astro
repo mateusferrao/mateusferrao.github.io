@@ -9,30 +9,30 @@ const { lang } = Astro.props;
 const linhas =
   lang === 'pt'
     ? [
-        { k: 'cmd', t: 'agente-fiscal analisar --quinzena demo' },
-        { k: 'tool', t: 'ler_documentos(lote="demo")', r: '6 documentos · PDF e imagem' },
-        { k: 'tool', t: 'gemini.multimodal(ler + extrair)', r: 'campos extraídos' },
+        { k: 'cmd', t: 'agente-fiscal analisar --lote demo' },
+        { k: 'tool', t: 'erp.documentos_fiscais(lote="demo")', r: '6 documentos · PDF e imagem' },
+        { k: 'tool', t: 'ler(ocr gratuito → ocr google → gemini)', r: 'campos extraídos' },
         { k: 'tool', t: 'montar_analise()', r: 'pronto' },
         { k: 'warn', t: '3 itens para a diretoria olhar' },
         { k: 'item', t: 'Doc 0012 · valor a conferir' },
         { k: 'item', t: 'Doc 0087 · vencimento próximo' },
         { k: 'item', t: 'Doc 0140 · imagem pouco legível' },
-        { k: 'ok', t: 'análise entregue à diretoria' },
+        { k: 'ok', t: 'análise proposta ao diretor' },
       ]
     : [
-        { k: 'cmd', t: 'tax-agent review --fortnight demo' },
-        { k: 'tool', t: 'read_documents(batch="demo")', r: '6 documents · PDF and image' },
-        { k: 'tool', t: 'gemini.multimodal(read + extract)', r: 'fields extracted' },
+        { k: 'cmd', t: 'tax-agent review --batch demo' },
+        { k: 'tool', t: 'erp.tax_documents(batch="demo")', r: '6 documents · PDF and image' },
+        { k: 'tool', t: 'read(free ocr → google ocr → gemini)', r: 'fields extracted' },
         { k: 'tool', t: 'build_review()', r: 'done' },
         { k: 'warn', t: '3 items for leadership to check' },
         { k: 'item', t: 'Doc 0012 · amount to verify' },
         { k: 'item', t: 'Doc 0087 · due soon' },
         { k: 'item', t: 'Doc 0140 · low-legibility image' },
-        { k: 'ok', t: 'review delivered to leadership' },
+        { k: 'ok', t: 'review proposed to the director' },
       ];
 const antes = lang === 'pt' ? 'antes' : 'before';
 const depois = lang === 'pt' ? 'agora' : 'now';
-const rotulo = lang === 'pt' ? 'análise quinzenal da contabilidade' : 'fortnightly accounting review';
+const rotulo = lang === 'pt' ? 'por análise dos documentos fiscais' : 'per tax document review';
 ---
 
 <figure class="console" data-console>

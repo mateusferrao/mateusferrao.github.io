@@ -3,15 +3,16 @@ import type { T } from './i18n';
 /**
  * FONTE ÚNICA DOS CASOS E NÚMEROS.
  * Cada número tem `selo` dizendo de onde vem. Não publique número sem fonte.
- * Fontes: CV oficial + briefing ("fatos confirmados") + respostas do Mateus em 31/10/2026.
+ * Fontes: CV oficial + briefing ("fatos confirmados") + respostas do Mateus em 31/10/2026
+ * + correções do Mateus em 01/12/2026 (agente fiscal, ERP/MCP, Black Friday, licenças, estágios).
  */
 
 export type Selo = 'confirmado' | 'medido' | 'app' | 'relatado' | 'projecao' | 'producao';
 
 export const selos: Record<Selo, T> = {
-  confirmado: { pt: 'Confirmado pela diretoria', en: 'Confirmed by leadership' },
+  confirmado: { pt: 'Reportado pelo diretor', en: 'Reported by the director' },
   medido: { pt: 'Medido por link/UTM', en: 'Measured via link/UTM' },
-  app: { pt: 'Medido nos dados da aplicação', en: 'Measured from app data' },
+  app: { pt: 'Contado pelos logins no servidor MCP', en: 'Counted from MCP server logins' },
   relatado: { pt: 'Relatado por quem usa', en: 'Reported by users' },
   projecao: { pt: 'Projeção, não resultado', en: 'Projection, not a result' },
   producao: { pt: 'Em produção', en: 'In production' },
@@ -46,41 +47,42 @@ export const casos: Caso[] = [
     nivel: 'destaque',
     org: { pt: 'Hy Brazil Energia', en: 'Hy Brazil Energia' },
     titulo: {
-      pt: 'Agente no Teams que conversa com o ERP legado via MCP',
-      en: 'A Teams agent that talks to the legacy ERP through MCP',
+      pt: 'O ERP legado direto no Claude, via servidores MCP próprios',
+      en: 'The legacy ERP straight inside Claude, through in-house MCP servers',
     },
     resumo: {
-      pt: 'Consultas e operações do ERP (UAU) direto no chat, por servidores MCP que eu criei. Disponível para a empresa toda e usado por ~30 pessoas por semana.',
-      en: 'ERP (UAU) queries and operations straight from chat, through MCP servers I built. Available company-wide and used by ~30 people a week.',
+      pt: 'Criei servidores MCP que dão à IA consultas e operações do ERP (UAU). Nasceu de um pedido da contabilidade, e hoje ~30 pessoas por semana acessam o ERP direto no Claude.',
+      en: 'I built MCP servers that give AI access to ERP (UAU) queries and operations. It started with a request from accounting, and today ~30 people a week use the ERP straight inside Claude.',
     },
-    numero: { valor: { pt: '~30', en: '~30' }, rotulo: { pt: 'pessoas usam por semana', en: 'people use it weekly' }, selo: 'app' },
+    numero: { valor: { pt: '~30', en: '~30' }, rotulo: { pt: 'pessoas por semana acessam o ERP pelo Claude', en: 'people a week use the ERP through Claude' }, selo: 'app' },
     problema: {
-      pt: 'O ERP da empresa é um sistema legado. Para consultar uma informação ou fazer uma operação, a pessoa precisava conhecer as telas do ERP ou pedir a quem conhece.',
-      en: "The company's ERP is a legacy system. To look something up or run an operation, people had to know the ERP screens or ask someone who did.",
+      pt: 'O ERP da empresa é um sistema legado. Para consultar uma informação ou fazer uma operação, a pessoa precisava conhecer as telas do ERP ou pedir a quem conhece. O ponto de partida foi um pedido da contabilidade.',
+      en: "The company's ERP is a legacy system. To look something up or run an operation, people had to know the ERP screens or ask someone who did. The starting point was a request from accounting.",
     },
     construi: [
       {
-        pt: 'Servidores MCP próprios que expõem consultas e operações do ERP como ferramentas que a IA pode chamar.',
-        en: 'In-house MCP servers that expose ERP queries and operations as tools the AI can call.',
+        pt: 'Servidores MCP próprios, hospedados na AWS, que expõem consultas e operações do ERP UAU como ferramentas que a IA pode chamar.',
+        en: 'In-house MCP servers, hosted on AWS, that expose UAU ERP queries and operations as tools the AI can call.',
       },
       {
-        pt: 'Um agente de IA dentro do Microsoft Teams, onde as pessoas já trabalham, que usa essas ferramentas para responder e executar no chat.',
-        en: 'An AI agent inside Microsoft Teams, where people already work, that uses those tools to answer and act in chat.',
-      },
-      {
-        pt: 'O agente usa GPT (OpenAI) e está hospedado na AWS.',
-        en: 'The agent runs on GPT (OpenAI) and is hosted on AWS.',
+        pt: 'Com eles, as pessoas acessam o ERP direto no Claude e consultam e operam em linguagem natural.',
+        en: 'With them, people use the ERP straight inside Claude, querying and operating it in plain language.',
       },
       {
         pt: 'Os mesmos servidores MCP também conectam a IA aos dados das usinas solares, com um dashboard de geração.',
         en: 'The same MCP servers also connect the AI to solar plant data, with a generation dashboard.',
       },
+      {
+        pt: 'Também construí um agente no Microsoft Teams. Testei o GPT na escolha do modelo e o agente foi ao ar com Claude Haiku, mas não teve adesão e foi descontinuado.',
+        en: 'I also built an agent in Microsoft Teams. I tested GPT while choosing the model and it went live on Claude Haiku, but it got no adoption and was discontinued.',
+      },
     ],
     resultado: [
-      { pt: 'Disponível para a empresa toda; ~30 pessoas usam por semana (dados da aplicação).', en: 'Available company-wide; ~30 people use it weekly (app data).' },
+      { pt: '~30 pessoas por semana acessam o ERP direto no Claude, contadas pelos logins no servidor MCP.', en: '~30 people a week use the ERP straight inside Claude, counted from MCP server logins.' },
       { pt: 'Quem não conhece o ERP consulta e opera em linguagem natural.', en: "People who don't know the ERP can query and operate it in plain language." },
+      { pt: 'A lição: o agente no Teams não pegou porque eu construí antes de ter o problema; o que pegou nasceu de um pedido real.', en: "The lesson: the Teams agent didn't stick because I built it before there was a problem; what stuck came from a real request." },
     ],
-    ferramentas: ['MCP (servidores próprios)', 'GPT (OpenAI)', 'AWS', 'Microsoft Teams', 'ERP UAU'],
+    ferramentas: ['MCP (servidores próprios)', 'Claude', 'AWS', 'ERP UAU'],
     evidencias: [
       {
         src: '/img/evidencias/teams-james.webp',
@@ -88,12 +90,12 @@ export const casos: Caso[] = [
         h: 680,
         estreita: true,
         alt: {
-          pt: 'Print real do agente no Teams respondendo "Quais minhas aprovações pendentes": nenhuma medição ou cotação aguardando aprovação.',
-          en: 'Real screenshot of the Teams agent answering "What are my pending approvals": no measurements or quotes awaiting approval.',
+          pt: 'Print real da versão descontinuada do agente no Teams respondendo "Quais minhas aprovações pendentes": nenhuma medição ou cotação aguardando aprovação.',
+          en: 'Real screenshot of the discontinued Teams agent answering "What are my pending approvals": no measurements or quotes awaiting approval.',
         },
         legenda: {
-          pt: 'O agente em produção no Teams, no celular, consultando as aprovações pendentes do ERP (medições e cotações).',
-          en: 'The agent in production on Teams mobile, checking pending ERP approvals (measurements and quotes).',
+          pt: 'Versão descontinuada: o agente no Teams, no celular, consultando pelos mesmos servidores MCP as aprovações pendentes do ERP (medições e cotações). Não teve adesão e saiu do ar; o uso hoje é pelo Claude.',
+          en: 'Discontinued version: the Teams agent on mobile, checking pending ERP approvals (measurements and quotes) through the same MCP servers. It got no adoption and was taken down; usage today is through Claude.',
         },
       },
     ],
@@ -101,9 +103,9 @@ export const casos: Caso[] = [
     arquitetura: [
       {
         nos: [
-          { t: { pt: 'Pessoa no Teams', en: 'Person on Teams' }, sub: { pt: 'pergunta em português', en: 'asks in plain language' }, tipo: 'pessoa' },
-          { t: { pt: 'Agente de IA', en: 'AI agent' }, sub: { pt: 'GPT, hospedado na AWS', en: 'GPT, hosted on AWS' }, tipo: 'ia' },
-          { t: { pt: 'Servidores MCP', en: 'MCP servers' }, sub: { pt: 'feitos por mim', en: 'built by me' }, tipo: 'acao' },
+          { t: { pt: 'Pessoa no Claude', en: 'Person in Claude' }, sub: { pt: 'pergunta em português', en: 'asks in plain language' }, tipo: 'pessoa' },
+          { t: { pt: 'Claude', en: 'Claude' }, sub: { pt: 'chama as ferramentas MCP', en: 'calls the MCP tools' }, tipo: 'ia' },
+          { t: { pt: 'Servidores MCP', en: 'MCP servers' }, sub: { pt: 'feitos por mim, na AWS', en: 'built by me, on AWS' }, tipo: 'acao' },
           { t: { pt: 'ERP legado (UAU)', en: 'Legacy ERP (UAU)' }, sub: { pt: 'consultas e operações', en: 'queries and operations' }, tipo: 'fonte' },
         ],
       },
@@ -119,18 +121,26 @@ export const casos: Caso[] = [
       en: 'A multimodal agent that reviews tax documents',
     },
     resumo: {
-      pt: 'A análise quinzenal da contabilidade caiu de ~15h para ~1h. O diretor usa toda semana.',
-      en: 'The fortnightly accounting review dropped from ~15h to ~1h. The director uses it every week.',
+      pt: 'A análise dos documentos fiscais, feita a cada 15 dias, levava ~15h. Hoje leva ~1h e, como ficou fácil, o diretor passou a aprovar toda semana.',
+      en: 'The tax document review, done every 15 days, took ~15h. Now it takes ~1h and, because it got easy, the director started approving every week.',
     },
-    numero: { valor: { pt: '15h → 1h', en: '15h → 1h' }, rotulo: { pt: 'por análise quinzenal', en: 'per fortnightly review' }, selo: 'confirmado' },
+    numero: { valor: { pt: '15h → 1h', en: '15h → 1h' }, rotulo: { pt: 'por análise dos documentos fiscais', en: 'per tax document review' }, selo: 'confirmado' },
     problema: {
-      pt: 'A cada quinzena, a diretoria precisava revisar os documentos fiscais vindos da contabilidade. Era trabalho manual, de leitura documento a documento, e consumia cerca de 15 horas.',
-      en: 'Every two weeks, leadership had to review the tax documents coming from accounting. It was manual, document-by-document reading, and took about 15 hours.',
+      pt: 'A cada 15 dias, a diretoria precisava analisar os documentos fiscais que vêm do ERP. Era trabalho manual, de leitura documento a documento, e consumia cerca de 15 horas.',
+      en: 'Every 15 days, leadership had to review the tax documents coming from the ERP. It was manual, document-by-document reading, and took about 15 hours.',
     },
     construi: [
       {
-        pt: 'Um agente multimodal com Gemini, que lê os documentos fiscais e entrega a análise para a diretoria.',
-        en: 'A multimodal agent on Gemini that reads the tax documents and delivers the review to leadership.',
+        pt: 'Um agente que pega os documentos fiscais direto do ERP e lê em cadeia: primeiro um OCR gratuito, depois o OCR do Google e, só quando o OCR não basta, o Gemini (multimodal).',
+        en: 'An agent that pulls the tax documents straight from the ERP and reads them in a chain: a free OCR first, then Google OCR and, only when OCR is not enough, Gemini (multimodal).',
+      },
+      {
+        pt: 'Se nenhuma etapa consegue ler o documento, ele vai para revisão humana.',
+        en: 'If no step can read a document, it goes to human review.',
+      },
+      {
+        pt: 'A IA propõe a análise; quem decide é o diretor.',
+        en: 'The AI proposes the review; the director makes the call.',
       },
       {
         pt: 'Construído com o Claude.',
@@ -138,18 +148,18 @@ export const casos: Caso[] = [
       },
     ],
     resultado: [
-      { pt: 'A análise quinzenal caiu de ~15h para ~1h. O número foi confirmado pelo diretor.', en: 'The fortnightly review went from ~15h to ~1h, a figure confirmed by the director.' },
-      { pt: 'O diretor usa o agente semanalmente.', en: 'The director uses the agent weekly.' },
+      { pt: 'A análise, que era feita a cada 15 dias e levava ~15h, hoje leva ~1h. Número reportado pelo diretor.', en: 'The review, done every 15 days and taking ~15h, now takes ~1h. Figure reported by the director.' },
+      { pt: 'Como ficou fácil, o diretor passou a aprovar toda semana, e não mais a cada 15 dias.', en: 'Because it got easy, the director started approving every week instead of every 15 days.' },
     ],
-    ferramentas: ['Gemini (multimodal)', 'Claude'],
+    ferramentas: ['OCR gratuito', 'OCR do Google', 'Gemini (multimodal)', 'Claude'],
     demo: 'docs',
     arquitetura: [
       {
         nos: [
-          { t: { pt: 'Documentos fiscais', en: 'Tax documents' }, sub: { pt: 'PDF e imagem', en: 'PDF and image' }, tipo: 'fonte' },
-          { t: { pt: 'Agente multimodal', en: 'Multimodal agent' }, sub: { pt: 'Gemini', en: 'Gemini' }, tipo: 'ia' },
-          { t: { pt: 'Análise pronta', en: 'Ready review' }, sub: { pt: 'feita pelo agente', en: 'done by the agent' }, tipo: 'acao' },
-          { t: { pt: 'Diretoria', en: 'Leadership' }, sub: { pt: 'uso semanal', en: 'weekly use' }, tipo: 'pessoa' },
+          { t: { pt: 'Documentos fiscais', en: 'Tax documents' }, sub: { pt: 'direto do ERP', en: 'straight from the ERP' }, tipo: 'fonte' },
+          { t: { pt: 'Leitura em cadeia', en: 'Chained reading' }, sub: { pt: 'OCR gratuito → OCR do Google → Gemini', en: 'free OCR → Google OCR → Gemini' }, tipo: 'ia' },
+          { t: { pt: 'Análise proposta', en: 'Proposed review' }, sub: { pt: 'ou revisão humana, se nada lê', en: 'or human review if nothing reads it' }, tipo: 'acao' },
+          { t: { pt: 'Diretor', en: 'Director' }, sub: { pt: 'decide e aprova toda semana', en: 'decides and approves weekly' }, tipo: 'pessoa' },
         ],
       },
     ],
@@ -209,8 +219,8 @@ export const casos: Caso[] = [
       en: 'An AI adoption program across 11 departments',
     },
     resumo: {
-      pt: '~60 pessoas treinadas, 25 licenças de Claude e 10 skills internas para que times não técnicos usem IA com segurança, sem expor dados.',
-      en: '~60 people trained, 25 Claude licenses and 10 internal skills so non-technical teams can use AI safely, without exposing data.',
+      pt: '~60 pessoas treinadas, 32 licenças de Claude ativas e 10 skills internas para que times não técnicos usem IA com segurança, sem expor dados.',
+      en: '~60 people trained, 32 active Claude licenses and 10 internal skills so non-technical teams can use AI safely, without exposing data.',
     },
     numero: { valor: { pt: '11 setores', en: '11 departments' }, rotulo: { pt: '~60 pessoas treinadas', en: '~60 people trained' }, selo: 'producao' },
     problema: {
@@ -219,12 +229,11 @@ export const casos: Caso[] = [
     },
     construi: [
       { pt: 'Treinamento para ~60 pessoas em 11 setores.', en: 'Training for ~60 people across 11 departments.' },
-      { pt: '25 licenças de Claude implantadas, com meta de 35 até o fim do ano.', en: '25 Claude licenses rolled out, with a target of 35 by year-end.' },
+      { pt: '32 licenças de Claude ativas hoje, no plano corporativo.', en: '32 active Claude licenses today, on the corporate plan.' },
       { pt: '10 skills internas, prontas para times não técnicos usarem IA com segurança, sem expor dados.', en: '10 internal skills that let non-technical teams use AI safely, without exposing data.' },
     ],
     resultado: [
       { pt: 'IA no trabalho de 11 setores.', en: 'AI in the daily work of 11 departments.' },
-      { pt: 'Uma das skills poupa ~4h/dia de trabalho manual, segundo a pessoa que a usa.', en: 'One of the skills saves ~4h/day of manual work, according to the person who uses it.' },
     ],
     ferramentas: ['Claude', 'Skills'],
     demo: 'adocao',
@@ -232,9 +241,9 @@ export const casos: Caso[] = [
       {
         nos: [
           { t: { pt: 'Treinamento', en: 'Training' }, sub: { pt: '~60 pessoas, 11 setores', en: '~60 people, 11 departments' }, tipo: 'pessoa' },
-          { t: { pt: 'Licenças de Claude', en: 'Claude licenses' }, sub: { pt: '25 de 35', en: '25 of 35' }, tipo: 'acao' },
+          { t: { pt: 'Licenças de Claude', en: 'Claude licenses' }, sub: { pt: '32 ativas', en: '32 active' }, tipo: 'acao' },
           { t: { pt: '10 skills seguras', en: '10 safe skills' }, sub: { pt: 'sem expor dados', en: 'no data exposure' }, tipo: 'ia' },
-          { t: { pt: 'Uso no dia a dia', en: 'Everyday use' }, sub: { pt: 'ex.: ~4h/dia poupadas', en: 'e.g. ~4h/day saved' }, tipo: 'fonte' },
+          { t: { pt: 'Uso no dia a dia', en: 'Everyday use' }, sub: { pt: 'em 11 setores', en: 'across 11 departments' }, tipo: 'fonte' },
         ],
       },
     ],
@@ -351,16 +360,20 @@ export const casos: Caso[] = [
       en: "A Black Friday's entire automation in 4 days, with Claude + n8n over MCP",
     },
     resumo: {
-      pt: 'Captura de leads com API de Conversões, recuperação via WhatsApp, grupos VIP e liberação e remoção de acessos. O Claude, conectado ao n8n via MCP, construiu os fluxos comigo.',
-      en: 'Lead capture with the Conversions API, WhatsApp recovery, VIP groups and automatic access grant and removal. Claude, connected to n8n over MCP, built the flows with me.',
+      pt: 'Em 4 dias, com o Claude ligado ao n8n, montamos oferta, copy, pesquisa de público, estratégia de grupo e disparos, recuperação no WhatsApp e liberação de acesso automática. Os 700 guias físicos esgotaram em 20 dias, com ~R$400 mil de faturamento.',
+      en: 'In 4 days, with Claude hooked up to n8n, we built the offer, copy, audience research, group and broadcast strategy, WhatsApp recovery and automatic access provisioning. The 700 printed guides sold out in 20 days, with ~R$400k in revenue.',
     },
     numero: { valor: { pt: '4 dias', en: '4 days' }, rotulo: { pt: 'para montar toda a automação', en: 'to build the whole automation' }, selo: 'producao' },
     prazo: { pt: '4 dias', en: '4 days' },
     problema: {
-      pt: 'A Amar Saber (educação veterinária) ia fazer sua Black Friday e precisava de toda a operação de captura, rastreamento, recuperação e acesso funcionando, num prazo curto.',
-      en: 'Amar Saber (veterinary education) was about to run its Black Friday and needed the whole capture, tracking, recovery and access operation working on a tight deadline.',
+      pt: 'A Amar Saber (educação veterinária) ia fazer sua Black Friday, de 10 a 30/11/2026, e precisava de toda a operação de captura, rastreamento, recuperação e acesso funcionando, num prazo curto.',
+      en: 'Amar Saber (veterinary education) was about to run its Black Friday, from Nov 10 to 30, 2026, and needed the whole capture, tracking, recovery and access operation working on a tight deadline.',
     },
     construi: [
+      {
+        pt: 'Em 4 dias, com o Claude ligado ao n8n: oferta, copy, pesquisa de público, estratégia de grupo e disparos, recuperação no WhatsApp e liberação de acesso automática.',
+        en: 'In 4 days, with Claude hooked up to n8n: offer, copy, audience research, group and broadcast strategy, WhatsApp recovery and automatic access provisioning.',
+      },
       {
         pt: 'Captura de leads com envio para a API de Conversões da Meta em 2 pixels, deduplicada com o evento do navegador.',
         en: 'Lead capture that sends to the Meta Conversions API on 2 pixels, deduplicated against the browser event.',
@@ -378,13 +391,15 @@ export const casos: Caso[] = [
         en: 'A paid purchase grants access to the WhatsApp community for 3 months and removes the person when it expires.',
       },
       {
-        pt: 'Tudo construído com o Claude conectado ao n8n via MCP.',
-        en: 'All built with Claude connected to n8n over MCP.',
+        pt: 'Divisão do trabalho: o tráfego pago ficou com o meu sócio; o atendimento, o suporte e os produtos eram do cliente.',
+        en: 'Who did what: paid traffic was handled by my business partner; customer service, support and the products were the client’s.',
       },
     ],
     resultado: [
       { pt: 'Toda a automação montada em 4 dias.', en: 'The entire automation built in 4 days.' },
-      { pt: 'Projeção de faturamento mínimo de R$500 mil. A campanha ainda está em andamento, e o resultado real entra aqui quando sair.', en: 'Projected minimum revenue of R$500k. The campaign is still running, and the real result will be posted here once available.' },
+      { pt: 'A campanha foi de 10 a 30/11/2026. Os 700 guias físicos esgotaram em 20 dias; no ano anterior, foram 600 guias em 30 dias.', en: 'The campaign ran from Nov 10 to 30, 2026. The 700 printed guides sold out in 20 days; the year before, it was 600 guides in 30 days.' },
+      { pt: '~R$400 mil de faturamento.', en: '~R$400k in revenue.' },
+      { pt: '30% de quem comprou o guia levou também a formação (upsell).', en: '30% of guide buyers also took the full course (upsell).' },
     ],
     ferramentas: ['Claude', 'n8n (via MCP)', 'Meta API de Conversões', 'Kommo', 'WhatsApp', 'SendFlow', 'Google Sheets'],
     evidencias: [
@@ -436,8 +451,8 @@ export const destaques = casos.filter((c) => c.nivel === 'destaque');
 export const outros = casos.filter((c) => c.nivel === 'outro');
 
 export const numerosHome: { valor: T; rotulo: T; selo: Selo }[] = [
-  { valor: { pt: '15h → 1h', en: '15h → 1h' }, rotulo: { pt: 'análise fiscal quinzenal', en: 'fortnightly tax review' }, selo: 'confirmado' },
-  { valor: { pt: '~30/semana', en: '~30/week' }, rotulo: { pt: 'pessoas usando o agente do ERP', en: 'people using the ERP agent' }, selo: 'app' },
+  { valor: { pt: '15h → 1h', en: '15h → 1h' }, rotulo: { pt: 'por análise fiscal', en: 'per tax review' }, selo: 'confirmado' },
+  { valor: { pt: '~30/semana', en: '~30/week' }, rotulo: { pt: 'pessoas acessando o ERP pelo Claude', en: 'people using the ERP through Claude' }, selo: 'app' },
   { valor: { pt: '~R$20 mil', en: '~R$20k' }, rotulo: { pt: 'recuperados via WhatsApp', en: 'recovered over WhatsApp' }, selo: 'medido' },
   { valor: { pt: '~R$15 mil/mês', en: '~R$15k/mo' }, rotulo: { pt: 'de verba de anúncio realocada', en: 'of ad spend reallocated' }, selo: 'producao' },
   { valor: { pt: '~60', en: '~60' }, rotulo: { pt: 'pessoas treinadas em 11 setores', en: 'people trained in 11 departments' }, selo: 'producao' },
