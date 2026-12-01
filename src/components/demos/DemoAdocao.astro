@@ -26,10 +26,10 @@ const pt = lang === 'pt';
 
   <div class="bloco">
     <div class="topo">
-      <span class="big">25<small>/35</small></span>
-      <span class="lbl">{pt ? 'licenças de Claude (meta até o fim do ano)' : 'Claude licenses (year-end target)'}</span>
+      <span class="big">32</span>
+      <span class="lbl">{pt ? 'licenças de Claude ativas (plano corporativo)' : 'active Claude licenses (corporate plan)'}</span>
     </div>
-    <div class="barra" aria-hidden="true"><span></span></div>
+    <div class="pontos" aria-hidden="true">{Array.from({ length: 32 }, () => <i />)}</div>
   </div>
 
   <div class="bloco">
@@ -41,13 +41,6 @@ const pt = lang === 'pt';
       {Array.from({ length: 10 }, (_, i) => <i class="mono">{String(i + 1).padStart(2, '0')}</i>)}
     </div>
   </div>
-
-  <p class="quote">
-    <span class="mono">~4h/{pt ? 'dia' : 'day'}</span>
-    {pt
-      ? 'de trabalho manual poupadas por uma única skill, segundo a pessoa que a usa.'
-      : 'of manual work saved by a single skill, according to the person who uses it.'}
-  </p>
 </div>
 
 <script>
@@ -91,10 +84,6 @@ const pt = lang === 'pt';
     letter-spacing: -0.03em;
     line-height: 1;
   }
-  .big small {
-    font-size: 18px;
-    color: var(--faint);
-  }
   .lbl {
     color: var(--muted);
     font-size: 13.5px;
@@ -126,22 +115,6 @@ const pt = lang === 'pt';
     background: var(--accent);
     box-shadow: 0 0 8px rgba(124, 245, 176, 0.5);
   }
-  .barra {
-    height: 10px;
-    border-radius: 99px;
-    background: var(--panel-2);
-    overflow: hidden;
-  }
-  .barra span {
-    display: block;
-    height: 100%;
-    width: 0;
-    background: linear-gradient(90deg, var(--info), var(--accent));
-    transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .demo-adocao:global(.vivo) .barra span {
-    width: 71.4%;
-  }
   .skills {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -160,20 +133,6 @@ const pt = lang === 'pt';
   .demo-adocao:global(.vivo) .skills i {
     border-color: rgba(124, 245, 176, 0.5);
     color: var(--accent);
-  }
-  .quote {
-    grid-column: 1 / -1;
-    margin: 0;
-    padding: 14px 16px;
-    border-left: 3px solid var(--info);
-    background: var(--info-soft);
-    border-radius: 0 12px 12px 0;
-    font-size: 15px;
-  }
-  .quote span {
-    color: var(--info);
-    font-weight: 700;
-    margin-right: 6px;
   }
 </style>
 <style is:global>
